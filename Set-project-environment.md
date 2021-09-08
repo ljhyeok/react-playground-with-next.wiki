@@ -165,7 +165,7 @@ npx husky add .husky/pre-commit "npm run format"
 }
 ```
 
-* launch.json
+* launch.json (example)
 ```json
   
 {
