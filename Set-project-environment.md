@@ -147,3 +147,20 @@ npx husky add .husky/pre-commit "npm run format"
 # (optional)vscode 
 * debugging 모드로 웹 브라우저 실행
   * [tasks.json](go.microsoft.com/fwlink/?LinkId=733558)
+```json
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "(Start) Webpack Dev Server",
+            "identifier": "start_server_task",
+            "type": "npm",
+            "script": "start_server",
+            "promptOnClose": true,
+            "problemMatcher": []
+        }
+    ]
+}
+```
