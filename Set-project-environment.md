@@ -164,3 +164,25 @@ npx husky add .husky/pre-commit "npm run format"
     ]
 }
 ```
+
+* launch.json
+```json
+  
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "chrome",
+        "request": "launch",
+        "name": "Launch Chrome Debugger",
+        "port": 9222,
+        "url": "http://localhost:8080/",
+        "webRoot": "${workspaceRoot}/src",
+        "sourceMaps": true,
+        "timeout": 15000,
+        "trace":"verbose"//,
+        //"preLaunchTask": "start_server_task"
+      }
+    ]
+}
+```
