@@ -143,3 +143,7 @@ npx husky install && rm -rf .git/hooks && ln -s ../.husky .git/hooks
 ```bash
 npx husky add .husky/pre-commit "npm run format"
 ```
+
+# (optional)vscode 
+* debugging 모드로 웹 브라우저 실행
+  * tasks.json
