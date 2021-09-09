@@ -1,4 +1,4 @@
-# Practie React
+# Practice React
 
 > Welcome to my react playground
 
