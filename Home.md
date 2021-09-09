@@ -1,3 +1,3 @@
-# React 갈고 닦고 연마 하자
+# Practie React
 
-> 뭔가 문서화가 필요하다 싶은 것은 기록 해두자
+> Welcome to my react playground
