@@ -143,3 +143,47 @@ npx husky install && rm -rf .git/hooks && ln -s ../.husky .git/hooks
 ```bash
 npx husky add .husky/pre-commit "npm run format"
 ```
+
+# 로컬에서 https로 테스트 페이지 띄우기
+| mac 기준으로 설명하겠습니다.
+
+## 1. mkcert 프로그램 설치(mkcert가 없는 경우, brew 패키지 관리자 설치되어 있다는 가정)
+사설 인증서를 생성할 수 있는 프로그램을 다운로드 합니다.
+```bash
+brew install mkcert
+```
+
+## 2. 로컬 root CAs에 mkcert 추가
+```bash
+mkcert -install
+```
+
+## 3. 인증서 생성
+```bash
+# 인증서 생성
+mkcert localhost
+```
+
+## 4. server 파일에 https 적용
+```js
+const https = require('https');
+const fs = require('fs');
+const options = {
+  key: fs.readFileSync('{PATH/TO/CERTIFICATE-KEY-FILENAME}.pem'),
+  cert: fs.readFileSync('{PATH/TO/CERTIFICATE-FILENAME}.pem'),
+};
+https
+  .createServer(options, function (req, res) {
+    // server code
+  })
+  .listen({PORT});
+```
+
+## 5. package.json 파일에 명령어 추가 (optional)
+```json
+{
+"start": "HTTPS=true SSL_CRT_FILE={PATH/TO/CERTIFICATE-FILENAME}.pem SSL_KEY_FILE={PATH/TO/CERTIFICATE-KEY-FILENAME}.pem node server.js
+}
+```
+
+
